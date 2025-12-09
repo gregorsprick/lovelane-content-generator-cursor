@@ -1,0 +1,83 @@
+content_types:
+  Talk:
+    sheet_name: "csv_Talk"
+    id_prefix: "Talk_"
+    fields:
+      - name: "Talk_ID"
+        type: "string"
+        required: true
+      - name: "DE_Talk_Question"
+        type: "string"
+        required: true
+        min_length: 10
+        max_length: 200
+      - name: "EN_Talk_Question"
+        type: "string"
+        required: true
+        min_length: 10
+        max_length: 200
+      - name: "DE_Talk_Image_ID"
+        type: "string"
+        required: true
+        pattern: "^Talk_Image_"
+      - name: "EN_Talk_Image_ID"
+        type: "string"
+        required: true
+        pattern: "^Talk_Image_"
+      - name: "contentTitlePosition"
+        type: "enum"
+        required: true
+        values: ["Top", "Bottom"]
+
+  LoveFact:
+    sheet_name: "csv_LoveFact"
+    id_prefix: "LF_"
+    fields:
+      - name: "LoveFact_ID"
+        type: "string"
+        required: true
+      - name: "contentResultTitle-de"
+        type: "string"
+        required: true
+      - name: "contentResultTitle-en"
+        type: "string"
+        required: true
+      - name: "contentResultSubtitle-de"
+        type: "string"
+        required: true
+      - name: "contentResultSubtitle-en"
+        type: "string"
+        required: true
+
+  Challenges:
+    sheet_name: "csv_Challenges"
+    id_prefix: "Ch_"
+    fields:
+      - name: "Challenge_ID"
+        type: "string"
+        required: true
+      - name: "contentTitle-de"
+        type: "string"
+        required: true
+      - name: "contentTitle-en"
+        type: "string"
+        required: true
+      - name: "contentSubtitle-de"
+        type: "string"
+        required: true
+      - name: "contentSubtitle-en"
+        type: "string"
+        required: true
+
+  CardDeck:
+    sheet_name: "csv_CardDeck"
+    id_prefix: "Cards_"
+    fields:
+      - name: "Card_ID"
+        type: "string"
+        required: true
+      - name: "Chillies"
+        type: "integer"
+        required: true
+        min: 0
+        max: 3

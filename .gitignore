@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# Google Credentials
+credentials.json
+*.json
+!config/*.json
+
+# Data & Cache
+data/staging/*
+!data/staging/.gitkeep
+data/embeddings_cache/*
+!data/embeddings_cache/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+test_*.py
+debug_*.py
+add_quiz_sheet.py
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary/backup files
+*.tmp
+*.bak
+*_backup.*
+*_test_*
+*.xlsx
+!*_Original.xlsx

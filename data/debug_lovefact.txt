@@ -1,0 +1,75 @@
+=== RAW RESPONSE ===
+[
+  {
+    "de_title": "Sicherer Hafen",
+    "de_subtitle": "Schafft Raum für Verletzlichkeit",
+    "de_content": "Verletzlichkeit ist der Schlüssel für tiefe Verbindung - aber sie braucht Sicherheit, um sich zu zeigen. 
+
+💡 So schafft ihr einen "sicheren Hafen" füreinander:
+
+1. Hört aktiv zu 👂
+Legt Ablenkungen weg, haltet Blickkontakt, nickt und fasst zusammen. Zeigt, dass ihr präsent seid.
+
+2. Validiert Gefühle 🫂 
+"Ich verstehe, warum dich das verletzt." Gefühle ernst nehmen, nicht klein reden. 
+
+3. Bietet Trost an 🤗
+Umarmt, haltet Hände, sagt "Ich bin für dich da". Körperliche Berührung lindert Stress.
+
+Jeder braucht einen sicheren Hafen, in dem er ganz er selbst sein kann. Seid füreinander da - besonders wenn es schwierig wird. So vertieft ihr eure Bindung.",
+    "en_title": "Safe Haven",
+    "en_subtitle": "Create space for vulnerability",
+    "en_content": "Vulnerability is key for deep connection - but it needs safety to emerge.
+
+💡 How to create a "safe haven" for each other:  
+
+1. Listen actively 👂
+Put away distractions, maintain eye contact, nod and summarize. Show you're present.
+
+2. Validate emotions 🫂
+"I understand why this hurts you." Take feelings seriously, don't downplay them.
+
+3. Offer comfort 🤗 
+Hug, hold hands, say "I'm here for you". Physical touch soothes stress.
+
+Everyone needs a safe haven where they can be fully themselves. Be there for each other - especially when it gets tough. That's how you deepen your bond."
+  }
+]
+
+=== EXTRACTED CONTENT ===
+[
+  {
+    "de_title": "Sicherer Hafen",
+    "de_subtitle": "Schafft Raum für Verletzlichkeit",
+    "de_content": "Verletzlichkeit ist der Schlüssel für tiefe Verbindung - aber sie braucht Sicherheit, um sich zu zeigen. 
+
+💡 So schafft ihr einen "sicheren Hafen" füreinander:
+
+1. Hört aktiv zu 👂
+Legt Ablenkungen weg, haltet Blickkontakt, nickt und fasst zusammen. Zeigt, dass ihr präsent seid.
+
+2. Validiert Gefühle 🫂 
+"Ich verstehe, warum dich das verletzt." Gefühle ernst nehmen, nicht klein reden. 
+
+3. Bietet Trost an 🤗
+Umarmt, haltet Hände, sagt "Ich bin für dich da". Körperliche Berührung lindert Stress.
+
+Jeder braucht einen sicheren Hafen, in dem er ganz er selbst sein kann. Seid füreinander da - besonders wenn es schwierig wird. So vertieft ihr eure Bindung.",
+    "en_title": "Safe Haven",
+    "en_subtitle": "Create space for vulnerability",
+    "en_content": "Vulnerability is key for deep connection - but it needs safety to emerge.
+
+💡 How to create a "safe haven" for each other:  
+
+1. Listen actively 👂
+Put away distractions, maintain eye contact, nod and summarize. Show you're present.
+
+2. Validate emotions 🫂
+"I understand why this hurts you." Take feelings seriously, don't downplay them.
+
+3. Offer comfort 🤗 
+Hug, hold hands, say "I'm here for you". Physical touch soothes stress.
+
+Everyone needs a safe haven where they can be fully themselves. Be there for each other - especially when it gets tough. That's how you deepen your bond."
+  }
+]

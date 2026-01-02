@@ -723,12 +723,24 @@ def upload_set(approved_file, yes):
         # Create Maps_overall entry
         console.print(f"\n[bold]Creating Maps_overall entry...[/bold]")
         try:
+            # Determine subcategory based on category
+            subcategory_map = {
+                'Wachstum': ('Gemeinsam wachsen', 'Growing together'),
+                'Liebe & Verbundenheit': ('', ''),  # Multiple subcategories, leave blank if unsure
+                'Kommunikation': ('', ''),
+                'Intimität & Sex': ('', ''),
+                'Wertschätzung': ('', ''),
+            }
+            subcategory_de, subcategory_en = subcategory_map.get(category, ('', ''))
+            
             map_entry = client.create_map_entry(
                 category=category,
                 theme=theme,
-                content_types=list(items_by_type.keys())
+                content_types=list(items_by_type.keys()),
+                subcategory_de=subcategory_de,
+                subcategory_en=subcategory_en
             )
-            console.print(f"[green]✓ Maps_overall entry created at row {map_entry['row']}, order {map_entry['order']}[/green]")
+            console.print(f"[green]✓ Maps_overall entries created at row {map_entry['row']}, island {map_entry['island']} ({map_entry['rows_created']} rows)[/green]")
         except Exception as e:
             console.print(f"[yellow]⚠ Could not create Maps_overall entry: {e}[/yellow]")
             logging.warning(f"Maps_overall entry creation failed: {e}")

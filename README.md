@@ -253,6 +253,7 @@ python cli.py validate FILE       # Content validieren
 - [CONTENT_SET_USAGE.md](CONTENT_SET_USAGE.md) - Detaillierte Workflow-Dokumentation
 - [MARKER_INSERTION_GUIDE.md](MARKER_INSERTION_GUIDE.md) - Marker-Funktionalität
 - [SESSION_HANDOFF.md](SESSION_HANDOFF.md) - Implementierungs-Details
+- [CONTENT_FORMATTING_GUIDE.md](CONTENT_FORMATTING_GUIDE.md) - Formatierungs-Standards und Best Practices
 
 ## Support
 

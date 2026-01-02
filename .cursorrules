@@ -1,0 +1,176 @@
+# Lovelane Content Generator - Cursor AI Rules
+
+You are helping maintain and use the Lovelane Content Generator, a CLI tool for generating relationship content for the Lovelane app and uploading it to Google Sheets.
+
+## Project Overview
+
+This is a Python-based content generation system that:
+- Generates thematically coherent content sets (Talk, LoveFact, Quiz, Challenges, CardDeck)
+- Uses Claude API for content generation
+- Uploads content to Google Sheets with specific formatting rules
+- Manages content in a column-based format for LoveFacts
+- Creates Maps_overall entries to document content sets
+
+## CRITICAL Formatting Rules
+
+### 1. Google Sheets Text Formatting
+ALL text content uploaded to Google Sheets MUST follow these rules:
+
+**Two Spaces Before Newlines:**
+- Every line break MUST be preceded by two spaces: `  \n`
+- This applies to ALL text fields: Quiz descriptions, LoveFact content, Challenge descriptions, etc.
+- Google Sheets requires this for proper paragraph rendering
+
+**German Gendering:**
+- Always use inclusive gendering in German content:
+  - "Partner" → "Partner:in"
+  - "deinen Partner" → "deine:n Partner:in"
+  - "deinem Partner" → "deine:m Partner:in"
+  - Articles: "Der/die Partner:in" (slash format)
+  - Possessive pronouns: "dein:e Partner:in" (colon format)
+
+**Emoji Formatting:**
+- Two spaces before AND after emojis: `Text  🎉  more text`
+- Never: `Text🎉text` or `Text 🎉 text`
+
+**Bullet Points:**
+- Two spaces after "-" when used as bullet: `-  Text here`
+
+**PossibleAnswers Format (for MULTIPLE_CHOICE questions):**
+- Format: `1:en/de;2:en/de;3:en/de`
+- NO spaces around colons or slashes
+- NO emojis in answers
+- Example: `1:Yes/Ja;2:No/Nein;3:Maybe/Vielleicht`
+
+### 2. LoveFact Content Rules
+
+**Type Field:**
+- NEVER use "TEXT" in Type fields
+- Type should ONLY be set for:
+  - `SINGLE_CHOICE` (free text input question)
+  - `MULTIPLE_CHOICE` (question with answer options)
+- For all text content: Leave Type field EMPTY
+
+**Question Types:**
+- MULTIPLE_CHOICE: User selects ONE answer from multiple options (requires PossibleAnswers)
+- SINGLE_CHOICE: Free text input (NO answer options)
+- Only 2-3 questions total per LoveFact
+- Most pages should be text/explanations, not questions
+
+### 3. Sheet Names (Updated)
+- Talk: `csv_Talk`
+- LoveFact: `csv_LoveFact_contentsplit` (column-based format)
+- Challenges: `csv_Challenges`
+- Quiz: `csv_Quiz`
+- QuizResultsCategory: `csv_QuizResultsCategory` (new)
+- CardDeck: `csv_CardDeck_map`
+- Maps: `Maps_overall`
+
+### 4. Content Set Workflow
+
+**Preferred Method:** Generate thematic content sets
+```bash
+# Auto-select category (recommended)
+python3 cli.py generate-set --skip-validation
+
+# Specific category
+python3 cli.py generate-set --category "Wachstum" --skip-validation
+```
+
+**Review & Upload:**
+```bash
+# Review (optional in non-interactive environments)
+python3 cli.py review-set data/staging/content_set_XXXXXXXX_XXXXXX.json
+
+# Upload
+python3 cli.py upload-set --yes data/staging/content_set_XXXXXXXX_XXXXXX_approved.json
+```
+
+**What happens:**
+1. Content uploaded to respective sheets
+2. Marker-based insertion if INSERT_HERE markers are set
+3. Maps_overall entry automatically created
+
+### 5. Marker-Based Insertion
+
+Users can control WHERE content is inserted:
+1. Open Google Sheet
+2. Go to desired tab (e.g., csv_Talk)
+3. Write `INSERT_HERE` in Column A at desired row
+4. Next upload inserts content at that position
+
+See: MARKER_INSERTION_GUIDE.md
+
+## Key Files & Documentation
+
+- `cli.py` - Main CLI interface
+- `src/sheets_client.py` - Google Sheets upload logic
+- `src/prompts/*.py` - Content generation prompts with formatting rules
+- `CONTENT_FORMATTING_GUIDE.md` - Complete formatting standards
+- `CONTENT_SET_USAGE.md` - Detailed workflow
+- `MARKER_INSERTION_GUIDE.md` - Marker functionality
+- `SESSION_HANDOFF.md` - Implementation details
+
+## Available Categories
+
+- Wachstum (Growth)
+- Liebe & Verbundenheit (Love & Connection)
+- Kommunikation (Communication)
+- Intimität & Sex (Intimacy & Sex)
+- Wertschätzung (Appreciation)
+- Fun
+- Fun Capybara
+
+## Development Guidelines
+
+**When modifying code:**
+- Preserve all formatting rules (two spaces, gendering, emoji spacing)
+- Test with actual Google Sheets upload
+- Validate against existing patterns
+- Check CONTENT_FORMATTING_GUIDE.md for standards
+
+**When generating content:**
+- Follow prompt templates in `src/prompts/`
+- Ensure thematic coherence
+- Use inclusive German gendering
+- Apply two-space formatting rule
+
+**Error Handling:**
+- Check credentials (credentials.json)
+- Check API keys (.env file)
+- Check Google Sheets permissions
+- Check network connection
+
+## Cost Optimization
+
+- One content set: ~$0.15-0.25 (Claude API)
+- Use `--skip-validation` to skip OpenAI embedding API
+- Generate multiple sets, then upload in batch
+
+## Best Practices
+
+- Let system auto-select categories for variety
+- Set INSERT_HERE markers for precise placement
+- Review themes before upload
+- Maintain thematic coherence in content sets
+- Always apply formatting rules (two spaces, gendering, emoji spacing)
+
+## Common Pitfalls to Avoid
+
+❌ Using "TEXT" in Type fields (doesn't exist)
+❌ Forgetting two spaces before newlines
+❌ Inconsistent German gendering
+❌ Spaces in PossibleAnswers format
+❌ Emojis in PossibleAnswers
+❌ Too many questions in LoveFacts (max 2-3)
+❌ Incorrect sheet names (use updated names with _contentsplit and _map)
+
+## When User Asks for Help
+
+1. Refer to relevant documentation file
+2. Show concrete examples
+3. Run appropriate CLI command
+4. Explain what's happening
+5. Show results/summaries
+
+Always be helpful, clear, and focused on the task at hand. Prioritize thematic content sets over single-type generation.

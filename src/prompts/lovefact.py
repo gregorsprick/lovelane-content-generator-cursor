@@ -47,6 +47,7 @@ MULTIPLE_CHOICE: [Einleitungsfrage zum Thema]
 
 CorrectAnswerId: [1-5]
 ```
+**WICHTIG**: MULTIPLE_CHOICE erlaubt nur EINE Antwortauswahl (nicht mehrere). Der Name ist etwas irreführend - es bedeutet "mehrere Optionen zur Auswahl", aber der User wählt nur EINE.
 
 **Seite 2-4: Inhalt mit Titel**
 ```
@@ -69,9 +70,11 @@ CorrectAnswerId: [1-5]
 #PAGEBREAK#
 MULTIPLE_CHOICE oder SINGLE_CHOICE: [Reflexionsfrage an den User]
 [Falls MULTIPLE_CHOICE, dann Optionen wie auf Seite 1]
+[Falls SINGLE_CHOICE, dann KEINE Optionen - nur die Frage]
 
 #PAGEBREAK#
 SINGLE_CHOICE: [Weitere persönliche Reflexionsfrage]
+[WICHTIG: SINGLE_CHOICE hat KEINE Antwort-Optionen, nur die Frage]
 
 ***[Inspirierendes Zitat]***
 ```
@@ -200,11 +203,23 @@ Generiere jetzt **{count} neue interaktive LoveFact(s)** mit dieser Struktur.
 **Wichtig**:
 - Folge EXAKT der Struktur mit #PAGEBREAK# zwischen Seiten
 - Beginne mit MULTIPLE_CHOICE Frage + CorrectAnswerId
-- Nutze Emojis passend zum Thema
+- **Frage-Balance**: Verwende insgesamt nur 2-3 interaktive Fragen pro LoveFact:
+  - 1 MULTIPLE_CHOICE (Einstiegsfrage am Anfang)
+  - 1-2 SINGLE_CHOICE (Reflexionsfragen gegen Ende)
+  - Die meisten Seiten sollten Text/Erklärungen sein, nicht Fragen
+- **MULTIPLE_CHOICE**: Erlaubt nur EINE Antwortauswahl (nicht mehrere). Der Name bedeutet "mehrere Optionen zur Auswahl", aber der User wählt nur EINE. MULTIPLE_CHOICE Fragen MÜSSEN IMMER Antwort-Optionen haben (1:, 2:, 3:, etc.).
+  - **CRITICAL**: Jede MULTIPLE_CHOICE Frage MUSS PossibleAnswers haben (sowohl für English als auch German)
+  - PossibleAnswers Format: `1:en/de;2:en/de;3:en/de;...` (en = englischer Text, de = deutscher Text)
+  - **KEINE LEERZEICHEN**: Kein Leerzeichen nach dem Doppelpunkt, kein Leerzeichen vor oder nach dem Slash
+  - Keine Emojis in PossibleAnswers verwenden
+  - Beispiel: `1:5-10 minutes/5-10 Minuten;2:10-20 minutes/10-20 Minuten;3:20-30 minutes/20-30 Minuten`
+- **SINGLE_CHOICE**: Hat KEINE Antwort-Optionen. Nur die Frage selbst, der User gibt eine freie Antwort ein.
+- **Emoji Formatting**: Vor und nach Emojis IMMER zwei Leerzeichen verwenden (z.B. `Text  🎉  mehr Text`)
+- **Bullet Points**: Wenn "-" als Bullet Point am Zeilenanfang verwendet wird, dann zwei Leerzeichen nach dem "-" vor dem Text (z.B. `-  Text hier`)
 - Schließe mit SINGLE_CHOICE Reflexionsfragen ab
 - Ende mit inspirierendem Zitat in *** ***
 - Verwende Listen mit Emojis für Übersichtlichkeit
-- Jeder LoveFact sollte 4-6 Seiten haben
+- Jeder LoveFact sollte 4-7 Seiten haben
 - Sei wissenschaftlich akkurat
 - Alle Inhalte nur auf DEUTSCH (nicht zweisprachig)
 
@@ -224,10 +239,33 @@ Generiere jetzt **{count} neue interaktive LoveFact(s)** mit dieser Struktur.
 ```
 
 **WICHTIG FÜR JSON-FORMATIERUNG**:
-- Alle Newlines (Zeilenumbrüche) in de_content und en_content müssen als \\n escaped werden
+- **CRITICAL - MULTIPLE_CHOICE ANSWER FORMAT**:
+  - **MANDATORY**: Jede MULTIPLE_CHOICE Frage MUSS PossibleAnswers haben (sowohl für English als auch German)
+  - Antwortoptionen für MULTIPLE_CHOICE müssen so formatiert werden:  
+    `1:5-10 minutes/5-10 Minuten;2:10-20 minutes/10-20 Minuten;3:20-30 minutes/20-30 Minuten`
+  - Regeln:
+    - Nummerierung beginnt bei `1:` und jede Option wird mit Semikolon getrennt (`;`)
+    - Format: `1:en/de;2:en/de;3:en/de;...` (en = englischer Text, de = deutscher Text)
+    - **KEINE LEERZEICHEN**: Kein Leerzeichen nach dem Doppelpunkt, kein Leerzeichen vor oder nach dem Slash
+    - Zuerst Englischer Text direkt nach dem Doppelpunkt, dann Slash `/`, dann Deutscher Text direkt nach dem Slash
+    - **KEINE EMOJIS in PossibleAnswers verwenden**
+    - Beispiel: `1:5-10 minutes/5-10 Minuten;2:10-20 minutes/10-20 Minuten;3:20-30 minutes/20-30 Minuten`
+- **CRITICAL - EMOJI FORMATTING**:
+  - Vor und nach Emojis IMMER zwei Leerzeichen verwenden
+  - Format: `Text  🎉  mehr Text` (nicht `Text🎉mehr Text` oder `Text 🎉 mehr Text`)
+  - Gilt für ALLE Textfelder in ALLEN Aktivitäten (LoveFact, Quiz, Challenges, CardDeck)
+- **CRITICAL - BULLET POINT FORMATTING**:
+  - Wenn "-" als Bullet Point am Zeilenanfang verwendet wird, dann zwei Leerzeichen nach dem "-" vor dem Text
+  - Format: `-  Text hier` (nicht `-Text hier` oder `- Text hier`)
+  - Nur wenn "-" als Bullet Point am Zeilenanfang verwendet wird
+- **CRITICAL - TEXT FORMATTING**: Alle Textfelder mit Zeilenumbrüchen müssen zwei Leerzeichen am Ende jeder Zeile haben, bevor ein Zeilenumbruch kommt
+- Format: `Text am Ende der Zeile.  \\nNeue Zeile beginnt hier.`
+- Dies ist erforderlich für Google Sheets (csv_LoveFact_contentsplit), um Absätze korrekt darzustellen
+- Gilt für: de_content, en_content, alle Titel- und Textfelder
+- Alle Newlines (Zeilenumbrüche) in de_content und en_content müssen als \\n escaped werden (mit zwei Leerzeichen davor: `  \\n`)
 - Anführungszeichen " im Text müssen mit \\" escaped werden
 - Das JSON muss valide sein und mit json.loads() parsbar
-- Beispiel für de_content: "MULTIPLE_CHOICE: Frage?\\n1: Option 1\\n2: Option 2\\n\\nCorrectAnswerId: 1\\n\\n#PAGEBREAK#\\n# Titel\\nInhalt..."
+- Beispiel für de_content: "MULTIPLE_CHOICE: Frage?  \\n1: Option 1  \\n2: Option 2  \\n\\nCorrectAnswerId: 1  \\n\\n#PAGEBREAK#  \\n# Titel  \\nInhalt..."
 
 Generiere jetzt {count} interaktive LoveFact(s):"""
 

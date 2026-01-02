@@ -1,0 +1,50 @@
+# Cursor Ignore File - Excludes files from Cursor's indexing to reduce context window usage
+
+# Logs directory (can contain many files)
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Data cache and staging
+data/cache/
+data/staging/
+data/examples/
+data/generation_history.json
+data/category_cache.json
+
+# Environment and credentials
+.env
+.env.local
+*.json.key
+credentials*.json
+
+# IDE and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Claude Code specific (not needed for Cursor)
+.claude/
+
+# Build and distribution
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+venv/
+env/
+ENV/

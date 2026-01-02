@@ -111,12 +111,21 @@ Eine Challenge besteht aus:
 
 Generiere jetzt **{count} neue Challenge(s)** im gleichen Stil.
 
+**Wichtig - TEXT FORMATTING**:
+- **CRITICAL**: Alle Textfelder mit Zeilenumbrüchen müssen zwei Leerzeichen am Ende jeder Zeile haben, bevor ein Zeilenumbruch kommt
+- Format: `Text am Ende der Zeile.  \\nNeue Zeile beginnt hier.`
+- Dies ist erforderlich für Google Sheets (csv_Challenges), um Absätze korrekt darzustellen
+- Gilt für: de_description, en_description, alle Textfelder mit mehreren Zeilen
+- **EMOJI FORMATTING**: Vor und nach Emojis IMMER zwei Leerzeichen verwenden (z.B. `Text  🎉  mehr Text`)
+- **BULLET POINTS**: Wenn "-" als Bullet Point am Zeilenanfang verwendet wird, dann zwei Leerzeichen nach dem "-" vor dem Text (z.B. `-  Text hier`)
+
 **Wichtig**:
 - Sei kreativ und originell - vermeide Duplikate der Beispiele
 - Jede Challenge muss alle Felder haben (DE + EN)
 - Englische Übersetzung sollte kulturell angepasst sein (nicht 1:1)
 - Beschreibungen sollten konkrete Schritte/Anweisungen enthalten
 - Zeitangaben müssen realistisch sein
+- Newlines als \\n escapen (mit zwei Leerzeichen davor: `  \\n`)
 
 **Output Format**: JSON Array mit Challenge-Objekten:
 
